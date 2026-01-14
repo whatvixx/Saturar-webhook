@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Mensajes al Webhook</title>
+</head>
+<body>
+    <h1>Enviando 999 mensajes al Webhook...</h1>
+    <p id="status">Esperando...</p>
+
+    <script>
+        const webhookUrl = "https://discord.com/api/webhooks/1457870266720977038/lvPp1v5qlW_SLusmIRsx-c24_XJ1fFNGo66uCFhDG8MvAHaZevYW8G3j_gWR-1ee4s4Y"; // Reemplaza con tu URL de Webhook
+        const totalMessages = 999; // Número total de mensajes a enviar
+        const delay = 700; // Delay en milisegundos (0.7 segundos)
+        
+        // Función para enviar un mensaje al webhook
+        function sendMessage(messageNumber) {
+            const message = {
+                content: `HOLA, MI NOMBRE ES WHATVIXX, CREES QUE SOMOS LOS ÚNICOS CON WEBHOOK PÚBLICA? JAJAJAJAJAJA, ESTE ES EL NÚMERO DE MENSAJE ${messageNumber} / 999`
+            };
+
+            fetch(webhookUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(message)
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log(`Mensaje ${messageNumber} enviado correctamente`);
+                } else {
+                    console.error(`Error al enviar el mensaje ${messageNumber}`);
+                }
+            })
+            .catch(error => {
+                console.error(`Error al conectar con el webhook para el mensaje ${messageNumber}:`, error);
+            });
+        }
+
+        // Función para iniciar el envío de los mensajes
+        function sendMessages() {
+            const statusElement = document.getElementById("status");
+            statusElement.innerText = "Enviando mensajes...";
+
+            let messageNumber = 1;
+
+            // Enviar 999 mensajes con un intervalo de 0.7 segundos
+            const interval = setInterval(() => {
+                if (messageNumber <= totalMessages) {
+                    sendMessage(messageNumber);
+                    messageNumber++;
+                } else {
+                    clearInterval(interval);
+                    statusElement.innerText = "Todos los mensajes han sido enviados.";
+                }
+            }, delay);
+        }
+
+        // Iniciar el envío de mensajes al cargar la página
+        window.onload = function() {
+            sendMessages();
+        };
+    </script>
+</body>
+</html>
+
